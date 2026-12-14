@@ -1,0 +1,11 @@
+.btn {
+    border: none;
+    text-decoration: none;
+    background: transparent;
+    border-radius: 0.6rem;
+    padding: 0.4rem 0.8rem;
+}
+
+.btn-primary {
+    background-color: var(--highlight-color);
+}

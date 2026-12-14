@@ -1,5 +1,5 @@
 <div align="center">
-    <h1>App Electron</h1>
+    <h1>Charger</h1>
 </div>
 
 ## Introduction

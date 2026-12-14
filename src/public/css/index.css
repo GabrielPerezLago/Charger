@@ -1,10 +1,14 @@
+@import url(form.component.css);
+@import url(flex.css);
+@import url(btn.component.css);
 :root {
     --primary-color: #0B132B;
     --secondary-color: #1C2541;
     --tertiary-color: #3A506B;
     --accent-color: #5BC0DE;
     --highlight-color: #D97706;
-    --hover-color: #F4D6B0;
+    --hover-color: #ffdd48ef;
+
     --text-color: #f5eee5;
 }
 
@@ -18,4 +22,21 @@
 body {
     background-color: var(--primary-color);
     color: var(--text-color);
+    font-size: medium;
 }
+
+body input {
+    font-size: small;
+}
+
+.container {
+    overflow: auto;
+    width: 100vw;
+    height: 100vh;
+}
+
+
+.full-width {
+    width: 100%;
+}
+

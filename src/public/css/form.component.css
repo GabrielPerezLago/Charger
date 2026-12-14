@@ -1,0 +1,28 @@
+.form-container {
+    margin: auto;
+    background-color: var(--secondary-color);
+    border: 0.05rem solid var(--accent-color);;
+    border-radius: 1rem;
+    height: 60%;
+    min-width: 30%;
+    max-width: 35%;
+}
+
+.form-container h2 {
+    font-size: 2rem;
+}
+
+.form-container input {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    border-left: 2rem solid var(--accent-color);
+    width: 90%;
+}
+
+
+.form-container input:focus,
+.form-container input:hover {
+    border: 2px solid var(--hover-color);
+    border-left: 2rem solid var(--hover-color);
+}
