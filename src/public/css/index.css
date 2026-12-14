@@ -1,0 +1,21 @@
+:root {
+    --primary-color: #0B132B;
+    --secondary-color: #1C2541;
+    --tertiary-color: #3A506B;
+    --accent-color: #5BC0DE;
+    --highlight-color: #D97706;
+    --hover-color: #F4D6B0;
+    --text-color: #f5eee5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+}
