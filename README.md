@@ -9,7 +9,7 @@ Consiste en un formulario moderno el cual guardara los datos insertados en la ba
 
 ## Instalacion 
 
-> Primero es necario docker
+> Primero es necesario docker
 
 Para levantar la base de datos primero copiamos el archivo .env y luego levantamos el contenedor
 

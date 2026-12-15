@@ -16,6 +16,7 @@
     "electronmon": "^2.0.4"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "mongodb": "^7.10.0"
   }
 }

@@ -11,7 +11,7 @@ services:
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_USER_PASSWORD}
     volumes:
       - ./mongo-data:/data/db
-      #- ./mongo-init:/docker-entrypoint-initdb.d
+      - ./mongo-init:/docker-entrypoint-initdb.d
     command: ["mongod", "--auth"]
 volumes:
   mongo_data:
