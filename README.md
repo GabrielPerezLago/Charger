@@ -8,6 +8,16 @@ Este Proyecto es una Pequeña landing page la cual se renderiza en Elctron y est
 Consiste en un formulario moderno el cual guardara los datos insertados en la base de datos y te permitira acceder a la aplicacion,
 
 ## Instalacion 
+
+> Primero es necario docker
+
+Para levantar la base de datos primero copiamos el archivo .env y luego levantamos el contenedor
+
+```
+cp .env.example .env 
+docker compose up -d
+```
+
 > Para instalar la app necesitamos tener node instalado.
 
 #### Instalción de dependecias
