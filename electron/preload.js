@@ -1,5 +1,4 @@
-const { contextBridge } = require('electron')
-const { saveContribution, listAllContributions } = require('../app/models/app.repository')
+const { contextBridge, ipcRenderer } = require('electron')
 
 
 contextBridge
@@ -9,6 +8,6 @@ contextBridge
 
 contextBridge
     .exposeInMainWorld('api', {
-        save: (obj_data) => saveContribution(obj_data),
-        list: () => listAllContributions()
+        save: (obj_data) => ipcRenderer.invoke('save:contrib', obj_data),
+        list: () => ipcRenderer.invoke('list:contribs')
     }) 

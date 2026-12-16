@@ -1,8 +1,13 @@
-const { MongoClient } = require('mongodb');
-const denv = require('dotenv');
-let collection;
+const { MongoClient } = require('mongodb')
+const path = require('node:path')
 
-denv.config()
+require('dotenv')
+    .config({
+        path: path.resolve(__dirname, '../../.env')
+    })
+
+
+let collection = null
 
 async function initConnection() {
 
@@ -20,16 +25,17 @@ async function initConnection() {
 
 async function saveContribution(obj) {
     if (Object.entries(obj).length === 0) return
-    const cli = initConnection()
-    const response = await cli.inssertOne(obj)
+    const cli = await initConnection()
+    const response = await cli.insertOne(obj)
     
     return response !== null
 }
 
 
 async function listAllContributions() {
-    return initConnection()
-            .find()
+    const cli = await initConnection()
+    return await cli.find({})
+                    .toArray()
 }
 
 

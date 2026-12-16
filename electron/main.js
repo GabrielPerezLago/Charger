@@ -1,9 +1,9 @@
 const {app, BrowserWindow, ipcMain} = require('electron')
 const { Admin } = require('mongodb')
 const path = require('node:path')
-const { saveContribution } = require('../app/models/app.repository')
+const { saveContribution, listAllContributions } = require('../app/models/app.repository')
 
-ipcMain.handle('create:contribution', async (_event, objectMap) => {
+ipcMain.handle('save:contrib', async (_event, objectMap) => {
     try {
         const response = await saveContribution(objectMap)
         return {
@@ -13,12 +13,24 @@ ipcMain.handle('create:contribution', async (_event, objectMap) => {
     } catch (error) {
         return {
             ok: false,
-            message: `Error al intentar guardar los datos`
+            message: `Error al intentar guardar los datos ${error}`
         }
     }
 })
 
-
+ipcMain.handle('list:contribs', async (_event) => {
+    try {
+        return {
+            ok: true,
+            data: await listAllContributions()
+        }
+    } catch (error) {
+        return {
+            ok: false,
+            message: `No se han podido listar las contribuciones ${error}`
+        }
+    }
+})
 
 function renderAppWindow() {
     const window = new BrowserWindow({
