@@ -9,13 +9,25 @@
 <body>
     <main class="container flex-center">
         <form action="" class="form-container flex-center f-justify-everly f-col ">
-            <h2 class="">Dinos quien eres</h2>
-            <section class="full-width flex-center f-col  gap-2">
-                <label for="">Nombre</label>
-                <input type="text" id="name_container" placeholder="Nombre">
-                <input type="email" name="" id="email_container">
+            <div class="flex flex-center full-width gap-2">
+                <img src="./public/assets/icons/charger.svg" class="blur-charger-container" alt="" width="30">
+                <h2 class="">Bienvedino a Charger/h2>
+            </div>
+            <section class="full-width flex f-col gap-2">
+                <div class="flex f-col gap-sm">
+                    <label for="">Nombre</label>
+                    <input type="text" id="name" placeholder="Nombre">
+                </div>
+                <div class="flex f-col gap-sm">
+                    <label for="">Email</label>
+                    <input type="email" name="" id="email" placeholder="Email">
+                </div>
+                <div class="flex f-col gap-sm">
+                    <label for="">Contribucion</label>
+                    <textarea rows="8" name="" id="content"></textarea>
+                </div>
             </section>
-            <button class="btn btn-primary">Enviar</button>
+            <button id="btn">Enviar</button>
         </form>
     </main>
     <script src="./modules/home.module.js" type="module"></script>

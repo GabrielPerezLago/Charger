@@ -20,7 +20,9 @@
 
 
 body {
-    background-color: var(--primary-color);
+
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background: linear-gradient(180deg, var(--primary-color), var(--tertiary-color));
     color: var(--text-color);
     font-size: medium;
 }
@@ -38,5 +40,14 @@ body input {
 
 .full-width {
     width: 100%;
+}
+
+.blur-charger-container {
+    background-color: color-mix(in srgb, var(--hover-color) 20%, transparent);
+    -webkit-backdrop-filter: blur(28px) saturate(140%); 
+    backdrop-filter: blur(28px) saturate(140%);
+    border: 1px solid var(--hover-color);
+    border-radius: 0.5rem;
+    padding: 0.2rem;
 }
 

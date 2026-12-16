@@ -1,3 +1,6 @@
+.flex {
+    display: flex;
+}
 .flex-center {
     display: flex;
     align-items: center;
@@ -16,6 +19,14 @@
     align-items: flex-start;
 }
 
-.gap-2 {
+.gap-sm {
+    gap: 0.2rem;
+}
+
+.gap-1 {
     gap: 0.5rem
+}
+
+.gap-2 {
+    gap: 1rem;
 }

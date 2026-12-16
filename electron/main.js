@@ -1,6 +1,24 @@
-const {app, BrowserWindow} = require('electron')
+const {app, BrowserWindow, ipcMain} = require('electron')
 const { Admin } = require('mongodb')
 const path = require('node:path')
+const { saveContribution } = require('../app/models/app.repository')
+
+ipcMain.handle('create:contribution', async (_event, objectMap) => {
+    try {
+        const response = await saveContribution(objectMap)
+        return {
+            ok: true,
+            data: response
+        }
+    } catch (error) {
+        return {
+            ok: false,
+            message: `Error al intentar guardar los datos`
+        }
+    }
+})
+
+
 
 function renderAppWindow() {
     const window = new BrowserWindow({

@@ -29,7 +29,7 @@ async function saveContribution(obj) {
 
 async function listAllContributions() {
     return initConnection()
-            .find([])
+            .find()
 }
 
 
