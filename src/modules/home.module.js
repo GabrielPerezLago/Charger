@@ -1,23 +1,50 @@
-const nameInput = document.getElementById('name')
-const emailInput = document.getElementById('email')
-const contentInput = document.getElementById('content')
-const errorMesage = document.getElementById('error_msg')
-const btn = document.getElementById('btn')
 
-
-btn.addEventListener('click', async event => {
+window.addEventListener('load', async event => {
     event.preventDefault()
-    const response = await window.api.save({
-        name: nameInput.value,
-        email: emailInput.value,
-        contribution: contentInput.value
+
+    const exitBtn = document.getElementById('exit')
+    const container = document.getElementById('cards-container')
+
+    exitBtn.addEventListener('click', ()  => {
+        window.location.href = '../index.html'
     })
 
-    if (!response.ok) {
-        errorMesage.textContent = `No se a podido guardar tu contribucion` //${response.message}`
-    } else {
-        window.location.href = './pages/home.page.html'
+
+    const apiResponse = await window.api.list();
+
+    if (!apiResponse.ok) {
+        const p = `¡Vaya no se han podido cargar las aportaciones ${apiResponse.message}`
+        container.appendChild(p)
+        return
     }
 
-    setTimeout(() => errorMesage.textContent = '', 3000)
+
+
+    apiResponse.data.forEach(val => {
+        const card = document.createElement('article')
+        card.className = 'card'
+        
+        const card_header = document.createElement('div')
+        card_header.className = 'card-header'
+
+        const card_header_ttl = document.createElement('h3')
+        card_header_ttl.textContent = val.name
+
+        card_header.appendChild(card_header_ttl)
+
+        const card_header_sub = document.createElement('p') 
+        card_header_sub.textContent = val.email
+        card_header.appendChild(card_header_sub)
+
+        const card_content = document.createElement('p')
+        card_content.textContent = val.contribution
+
+        const card_children = [card_header, card_content]
+
+        card_children.forEach(child => card.appendChild(child))
+
+        container.appendChild(card)
+
+    });
+
 })

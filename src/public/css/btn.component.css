@@ -6,6 +6,13 @@
     padding: 0.4rem 0.8rem;
 }
 
-.btn-primary {
-    background-color: var(--highlight-color);
+.btn-danger {
+    background-color: color-mix(in srgb, red 30%, transparent);
+    border: 0.1rem solid red;
+    color: var(--text-color);
+}
+
+.btn-danger:hover {
+    background-color: color-mix(in srgb, red 40%, transparent);
+    transition: all 0.2s ease-in;
 }

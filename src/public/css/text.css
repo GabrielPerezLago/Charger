@@ -2,6 +2,14 @@
     font-size: x-small;
 }
 
+.t-big {
+    font-size: 3rem;
+}
+
 .t-danger {
     color: red;
+}
+
+.t-charger {
+    color: var(--highlight-color);
 }

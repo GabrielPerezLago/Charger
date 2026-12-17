@@ -2,6 +2,8 @@
 @import url(flex.css);
 @import url(btn.component.css);
 @import url(text.css);
+@import url(sizing.css);
+@import url(card.component.css);
 :root {
     --primary-color: #0B132B;
     --secondary-color: #1C2541;
@@ -22,7 +24,7 @@
 
 body {
 
-    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-family: monospace;
     background: linear-gradient(40deg, var(--primary-color), var(--secondary-color));
     color: var(--text-color);
     font-size: medium;

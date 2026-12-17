@@ -7,12 +7,21 @@
     justify-content: center;
 }
 
+.flex-end {
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
 .f-col {
     flex-direction: column;
 }
 
 .f-justify-everly {
     justify-content: space-evenly;
+}
+
+.f-justify-between {
+    justify-content: space-between;
 }
 
 .align-start {
