@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "dotenv": "^18.0.10",
+    "log4js": "^6.9.1",
     "mongodb": "^7.10.0"
   }
 }

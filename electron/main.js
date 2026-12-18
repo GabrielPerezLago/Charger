@@ -1,19 +1,30 @@
 const {app, BrowserWindow, ipcMain} = require('electron')
-const { Admin } = require('mongodb')
 const path = require('node:path')
-const { saveContribution, listAllContributions } = require('../app/models/app.repository')
+const { save , listAll } = require('../app/controllers/app.controller')
+const log = require('../app/tools/logger')
+const { response } = require('express')
 
 ipcMain.handle('save:contrib', async (_event, objectMap) => {
     try {
-        const response = await saveContribution(objectMap)
+        const resp = await save(objectMap)
+
+        if (resp !== true) {
+            return {
+                ok: false,
+                error: resp
+            }
+        }
+
         return {
             ok: true,
-            data: response
+            data: resp
         }
+
     } catch (error) {
+        log.error(`Error Main {event: save:contrib} => ${error}`)
         return {
             ok: false,
-            message: `Error al intentar guardar los datos ${error}`
+            message: `Error al intentar guardar los datos`
         }
     }
 })
@@ -22,12 +33,13 @@ ipcMain.handle('list:contribs', async (_event) => {
     try {
         return {
             ok: true,
-            data: await listAllContributions()
+            data: await listAll()
         }
     } catch (error) {
+        log.error(`Error Main {event: list:contribs} => ${error}`)
         return {
             ok: false,
-            message: `No se han podido listar las contribuciones ${error}`
+            message: `No se han podido listar las contribuciones`
         }
     }
 })

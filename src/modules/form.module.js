@@ -1,3 +1,5 @@
+
+
 const nameInput = document.getElementById('name')
 const emailInput = document.getElementById('email')
 const contentInput = document.getElementById('content')
@@ -14,10 +16,20 @@ btn.addEventListener('click', async event => {
     })
 
     if (!response.ok) {
-        errorMesage.textContent = `No se a podido guardar tu contribucion` //${response.message}`
+
+        if (Object.keys(response).includes('message')){
+            errorMesage.textContent = `No se a podido guardar tu contribucion` 
+        }
+
+        else  {
+            let msg = ''
+            Object.values(response.error).forEach(val => msg += val + ', ')
+            errorMesage.textContent = msg
+        }
+        setTimeout(() => errorMesage.textContent = '', 3500)
+
     } else {
         window.location.href = './pages/home.page.html'
     }
 
-    setTimeout(() => errorMesage.textContent = '', 3000)
 })
